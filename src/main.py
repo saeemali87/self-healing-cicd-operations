@@ -3,12 +3,15 @@ from validation import validate_recovery
 from remediation import remediate
 from ai_diagnosis import diagnose_failure
 from report_generator import generate_report
+from audit_logger import initialize_database, save_audit_record
 from pathlib import Path
 import yaml
 from log_analyzer import analyze_log
 
 
 def main():
+    initialize_database()
+
     log_folder = Path("sample_logs")
     runbook_file = Path("runbooks/common_failures.yaml")
 
@@ -81,6 +84,7 @@ def main():
             "remediation_status": remediation_status,
             "validation_status": validation_status
         })
+        save_audit_record(report_results[-1])
 
         print("-" * 45)
 

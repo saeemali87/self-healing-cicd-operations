@@ -30,6 +30,12 @@ The project demonstrates how automation can help reduce manual troubleshooting w
   - Severity and recommended remediation
   - Remediation and validation status
 - Automated testing using pytest (14 tests passing)
+- SQLite-based audit logging
+  - Persistent storage of execution records
+  - Records failure details, root cause and severity
+  - Tracks remediation and validation status
+- Automated SQLite database and record-storage tests
+- Automated testing using pytest (16 tests passing)
 
 ## How It Works
 
