@@ -28,3 +28,18 @@ def test_unknown_action_requires_investigation():
     runbook = {"recommended_action": "unknown"}
     result = remediate("UNKNOWN", runbook)
     assert result == "MANUAL_INVESTIGATION"
+
+def test_invalid_remediation_action_returns_manual_investigation():
+    runbook = {
+        "recommended_action": "delete_files"
+    }
+
+    result = remediate("DISK_SPACE_ERROR", runbook)
+
+    assert result == "MANUAL_INVESTIGATION"
+
+
+def test_invalid_runbook_returns_manual_investigation():
+    result = remediate("TIMEOUT", None)
+
+    assert result == "MANUAL_INVESTIGATION"

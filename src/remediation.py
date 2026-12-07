@@ -1,7 +1,13 @@
-def remediate(failure_type, runbook):
-    action = runbook["recommended_action"]
 
+def remediate(failure_type, runbook):
     print("\n===== REMEDIATION ENGINE =====")
+
+    if not isinstance(runbook, dict):
+        print("Action: Invalid runbook")
+        print("Status: Manual investigation required")
+        return "MANUAL_INVESTIGATION"
+
+    action = runbook.get("recommended_action")
 
     if action == "retry":
         print("Action: Controlled retry")
@@ -15,4 +21,5 @@ def remediate(failure_type, runbook):
 
     else:
         print("Action: No approved remediation available")
+        print("Status: Manual investigation required")
         return "MANUAL_INVESTIGATION"

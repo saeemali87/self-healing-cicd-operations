@@ -1,4 +1,5 @@
 
+import pytest
 import sys
 import sqlite3
 from pathlib import Path
@@ -54,3 +55,27 @@ def test_audit_record_is_saved(tmp_path):
         "SUCCESS",
         "RECOVERED"
     )
+
+
+def test_database_initialization_failure_raises_clear_error(tmp_path):
+    invalid_path = tmp_path / "audit_directory.db"
+    invalid_path.mkdir()
+
+    with pytest.raises(RuntimeError, match="Database initialization failed"):
+        initialize_database(invalid_path)
+
+
+
+def test_missing_audit_table_raises_clear_error(tmp_path):
+    database_file = tmp_path / "empty.db"
+
+    with pytest.raises(RuntimeError, match="Audit record could not be saved"):
+        save_audit_record({
+            "log_file": "test.log",
+            "failure_type": "TIMEOUT",
+            "root_cause": "Server timeout",
+            "severity": "medium",
+            "recommended_action": "retry",
+            "remediation_status": "SUCCESS",
+            "validation_status": "RECOVERED"
+        }, database_file)
