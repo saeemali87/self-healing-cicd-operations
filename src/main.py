@@ -1,3 +1,4 @@
+from validation import validate_recovery
 from remediation import remediate
 from ai_diagnosis import diagnose_failure
 from pathlib import Path
@@ -40,7 +41,8 @@ def main():
 
             for step in runbook["steps"]:
                 print(f"  - {step}")
-            remediate(result["failure_type"], runbook)
+            remediation_status = remediate(result["failure_type"], runbook)
+            validate_recovery(result["failure_type"], remediation_status)
         else:
             print("No matching runbook found.")
             print("Manual investigation required.")

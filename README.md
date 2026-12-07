@@ -30,6 +30,7 @@ The project demonstrates how automation can help reduce manual troubleshooting w
 4. **Runbook Lookup:** Retrieves relevant recovery instructions from YAML files.
 5. **Remediation Decision:** Selects an approved recovery action.
 6. **Safety Control:** Requires human approval for sensitive actions instead of executing them automatically.
+7. **Post-Remediation Validation:** Checks the simulated remediation result and reports whether the pipeline has recovered, is awaiting approval, or needs manual investigation.
 
 ## Technologies Used
 
@@ -56,6 +57,7 @@ The project currently includes **9 automated tests**:
 
 - 5 log-analysis tests
 - 4 remediation tests
+- 3 post-remediation validation tests
 
 Latest test result: **9 passed**
 
@@ -78,6 +80,7 @@ Run the application:
 ```powershell
 python src\main.py
 ```
+
 
 ## Current Project Status
 
