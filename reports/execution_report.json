@@ -1,0 +1,46 @@
+{
+    "project": "Self-Healing CI/CD Operations",
+    "generated_at": "2026-12-07T14:18:26+05:30",
+    "total_logs_analyzed": 3,
+    "results": [
+        {
+            "log_file": "disk_error.log",
+            "failure_type": "DISK_SPACE_ERROR",
+            "reason": "The system has insufficient disk space.",
+            "root_cause": "The system ran out of disk space while writing the application package.",
+            "impact": "The build or deployment could not complete.",
+            "diagnosis_recommendation": "Check disk usage and safely free up space before retrying.",
+            "confidence": "High",
+            "severity": "high",
+            "recommended_action": "manual_review",
+            "remediation_status": "APPROVAL_REQUIRED",
+            "validation_status": "PENDING_APPROVAL"
+        },
+        {
+            "log_file": "permission_error.log",
+            "failure_type": "PERMISSION_ERROR",
+            "reason": "The process does not have sufficient permissions.",
+            "root_cause": "The deployment process lacks the required access permissions.",
+            "impact": "The application package could not be deployed.",
+            "diagnosis_recommendation": "Ask an administrator to review service account permissions.",
+            "confidence": "High",
+            "severity": "high",
+            "recommended_action": "manual_review",
+            "remediation_status": "APPROVAL_REQUIRED",
+            "validation_status": "PENDING_APPROVAL"
+        },
+        {
+            "log_file": "timeout_error.log",
+            "failure_type": "TIMEOUT",
+            "reason": "A connection or operation timed out.",
+            "root_cause": "The deployment server did not respond within the expected time.",
+            "impact": "The deployment process could not complete.",
+            "diagnosis_recommendation": "Verify server availability and network connectivity before retrying.",
+            "confidence": "High",
+            "severity": "medium",
+            "recommended_action": "retry",
+            "remediation_status": "SUCCESS",
+            "validation_status": "RECOVERED"
+        }
+    ]
+}

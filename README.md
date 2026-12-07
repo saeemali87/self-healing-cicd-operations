@@ -8,6 +8,9 @@ The project demonstrates how automation can help reduce manual troubleshooting w
 
 ## Current Implementation
 
+
+## Current Implementation
+
 - Python-based CI/CD log analyser
 - Detection of five failure categories:
   - Timeout errors
@@ -20,7 +23,13 @@ The project demonstrates how automation can help reduce manual troubleshooting w
 - Failure severity classification
 - Controlled remediation simulation
 - Human approval for sensitive actions
-- Automated testing using pytest
+- Post-remediation validation simulation
+- Automated JSON execution reports
+  - Log filename and detected failure type
+  - Root-cause diagnosis and impact
+  - Severity and recommended remediation
+  - Remediation and validation status
+- Automated testing using pytest (14 tests passing)
 
 ## How It Works
 
