@@ -1,0 +1,28 @@
+failures:
+  TIMEOUT:
+    description: "Connection or operation timed out"
+    severity: "medium"
+    recommended_action: "retry"
+    steps:
+      - "Check network connectivity"
+      - "Verify deployment server availability"
+      - "Retry the deployment"
+
+  PERMISSION_ERROR:
+    description: "Insufficient file or service permissions"
+    severity: "high"
+    recommended_action: "manual_review"
+    steps:
+      - "Check file permissions"
+      - "Verify service account access"
+      - "Request administrator review"
+  
+  DISK_SPACE_ERROR:
+    description: "Insufficient disk space during build or deployment"
+    severity: "high"
+    recommended_action: "manual_review"
+    steps:
+      - "Check available disk space on the affected system"
+      - "Identify temporary files or old build artifacts that can be safely removed"
+      - "Obtain administrator approval before deleting files"
+      - "Verify available disk space before retrying the deployment"
